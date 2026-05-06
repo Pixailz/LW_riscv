@@ -1,54 +1,63 @@
 
+# Risc-V ISA 32-bit, Multi Cycle CPU
+
+This document describes the design of a 32-bit RISC-V ISA multi-cycle CPU, designed to be esaily pipelined, in Logic World
+
+I try to implement the RISC-V ISA as much as possible
+
+(Running Doom is on the way :D)
+
+
+## Resources
+
 - https://shakti.org.in/docs/risc-v-asm-manual.pdf
 - https://msyksphinz-self.github.io/riscv-isadoc/html/rvi.html#slli
 - https://docs.riscv.org/reference/isa/
 
-# Register
 
-## IN
-WriteData	[31:0] (BUS-DATA)
-rd			[4:0]
-rs1			[4:0]
-rs2			[4:0]
-RegWrite	1 bit
+## Design
 
-Clk			1 bit
+### Clock
 
-# OUT
-ReadData1	[31:0] (MUX-ALU-A)
-ReadData2	[31:0] (MUX-ALU-B)
+- The clock ticks at 3-4 Hz, which pulse every 3, 4 in game tick
+   - the pulse signal is the rising edge
+
+### Datapath
+
+- I Have a bus controller wich redirect output of components to the correct bus via multiplexers
+   - for now i have:
+      1. BUS-DATA: for data transfer between components
+	  2. BUS-ADDR: for address transfer between components
+	  3. BUS-ALU-A: for ALU input A
+	  4. BUS-ALU-B: for ALU input B
+	  5. BUS-VIDEO: for video output (unused for now)
+   - Input of components is hardwired to the desired bus
+
+### Register File
+
+- Register doesn't exist at index 0, so the register at index 0 is always 0
+
+## Components
+
+### Register File
+
+- 31 registers, each 32 bits wide
+
+Inputs:
+- WriteData		[31:0] (BUS-DATA)
+- rd			[4:0]
+- rs1			[4:0]
+- rs2			[4:0]
+- RegWrite		1 bit
+
+- Clk			1 bit
+
+Outputs:
+- ReadData1	[31:0] (BUS1-ALU-A)
+- ReadData2	[31:0] (BUS-ALU-B)
 
 
-## Status
-
-Working
-
-# PC
-
-## Note
-
-An abstraction is on the PC, opcode is still 32bit length, but each address of the ram hold 32bit, so the PC will hold instructions indexes instead of instructions addresses
-For example, if the PC is 0, it will fetch the instruction at address 0, if the PC is 1, it will fetch the instruction at address 1, and so on.
-
-This Should change how the branch target is calculated
-```
-ORIGINAL
-Branch target = PC + offset (in bytes)
-
-MINE
-Branch target = PC + (offset >> 2)
-```
-
-## IN
-PCInData	[31:0] (BUS-ADDR)
-PCLoad		1 bit
-PC+1		1 bit
-
-Clk 1 bit
-
-## OUT
-PCOutData	[31:0] (MUX-ADDR)
-
+---
 
 # RAM
 WriteData	[31:0] (BUS-DATA)
@@ -60,6 +69,22 @@ Clk			1 bit
 
 ## OUT
 ReadData	[31:0] (MUX-DATA)
+
+
+
+
+# PC
+
+## IN
+PCInData	[31:0] (BUS-ADDR)
+PCLoad		1 bit
+PC+1		1 bit
+
+Clk 1 bit
+
+## OUT
+PCOutData	[31:0] (MUX-ADDR)
+
 
 # IR
 

@@ -7,8 +7,8 @@ SECTIONS
         *(.text*)
     }
 
-    . = ALIGN(0x4);
-    . = 0x100;
+    . = ALIGN(0x1000);
+    . = 0x1000;
     .data : {
         *(.data*)
     }

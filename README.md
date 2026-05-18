@@ -7,7 +7,6 @@ I try to implement the RISC-V ISA as much as possible
 
 (Running Doom is on the way :D)
 
-
 ## Resources
 
 - https://shakti.org.in/docs/risc-v-asm-manual.pdf
@@ -19,7 +18,7 @@ I try to implement the RISC-V ISA as much as possible
 
 ### Clock
 
-- The clock ticks at 3-4 Hz, which pulse every 3, 4 in game tick
+- The clock ticks at 4 Hz, which pulse every 4 in game tick
    - the pulse signal is the rising edge
 
 ### Datapath

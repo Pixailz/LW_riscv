@@ -32,6 +32,3 @@ _start:
 	xor x29, x29, x29
 	xor x30, x30, x30
 	xor x31, x31, x31
-
-end:
-	beq x0, x0, end

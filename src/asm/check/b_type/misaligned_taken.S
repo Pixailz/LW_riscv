@@ -7,7 +7,6 @@ _start:
 
 	addi x1, x0, 10
 	addi x2, x0, 10
-
 	xor x3, x3, x3
 
 	# 10 == 10, branch taken

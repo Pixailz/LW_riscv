@@ -1,15 +1,37 @@
 ENTRY(_start)
 
+MEMORY
+{
+	ROM (rx)  : ORIGIN = 0x00000000, LENGTH = 0x00001000
+	RAM (rwx) : ORIGIN = 0x00001000, LENGTH = 0x0000F000
+}
+
 SECTIONS
 {
-    . = 0x0000;
-    .text : {
-        *(.text*)
-    }
+	.text :
+	{
+		*(.text.start)
+		*(.text*)
+		*(.rodata*)
+	} > ROM
 
-    . = ALIGN(0x1000);
-    . = 0x1000;
-    .data : {
-        *(.data*)
-    }
+	.data :
+	{
+		__data_start = .;
+		*(.data*)
+		__data_end = .;
+	} > RAM
+
+	.bss :
+	{
+		__bss_start = .;
+		*(.bss*)
+		*(COMMON)
+		__bss_end = .;
+	} > RAM
+
+	. = ALIGN(16);
+	__stack_bottom = .;
+	. += 0x400;
+	__stack_top = .;
 }
